@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-051416-F583-alexandersson-parking-function-descent-refinement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathrm{PF}_{n,m}$ be the words $w=w_1\\cdots w_n$ on $\\{1,\\ldots,m\\}$ whose nondecreasing rearrangement $b_1\\le\\cdots\\le b_n$ satisfies $b_i\\le i$ for $1\\le i\\le n$. Write $\\operatorname{pk}(w)$ for the number of interior indices with $w_{i-1}<w_i>w_{i+1}$, $\\operatorname{tie}(w)$ for the number of adjacent equalities, and $\\operatorname{des}(w)$ for the number of strict adjacent descents. Set\n$$\nG_{n,m}(t,u,v)=\\sum_{w\\in\\mathrm{PF}_{n,m}}t^{\\operatorname{pk}(w)}u^{\\operatorname{tie}(w)}v^{\\operatorname{des}(w)}.\n$$\n\nProve the following descent refinement of Theorem 1.2. In the formal series for inserting copies of a new maximum, set $T=\\sum_{j\\ge0}u^jz^{j+1}=z/(1-uz)$ and $S=tz+uzT$. Use the six local factors\n$$\n\\begin{aligned}\nL&=1+vT,& R&=1+T,\\\\\nA&=1+vS,& D&=v+vS,& C&=u+vS,\\\\\nB&=tv+v(1+v)S+v^2S^2.\n\\end{aligned}\n$$\nHere $L,R$ are for the left and right boundary gaps, $A,D,C$ are for unpaired ascents, descents and ties, and $B$ is for the two gaps at an old peak. Each old strict peak consumes one ascent and one descent. For retained length $\\ell\\ge1$, define $J_{\\ell,r}$ on a monomial by\n$$\nJ_{\\ell,r}(t^pu^kv^d)\n=[z^r]\\,LR\\,A^{\\ell-1-d-k-p}D^{d-p}C^kB^p,\n$$\nand extend it additively with natural coefficients. Use truncated subtraction on arbitrary monomials. On a retained word the exponents count local types. Show that $G_{n,1}=u^{n-1}$ and, for $2\\le m\\le n$,\n$$\nG_{n,m}=G_{n,m-1}+\\sum_{r=1}^{n-m+1}J_{n-r,r}(G_{n-r,m-1}).\n$$\n\nShow that $G_{n,m}(t,u,1)$ equals the peak–tie enumerator $H_{n,m}(t,u)=\\sum_{w\\in\\mathrm{PF}_{n,m}}t^{\\operatorname{pk}(w)}u^{\\operatorname{tie}(w)}$ and that $H$ satisfies Theorem 1.2. Its initial value is $H_{n,1}=u^{n-1}$, and its recurrence has the same bounds with $H$ in place of $G$ and the operator of equation (11) in place of $J$. With the factors $E=1+T$, $A_0=1+S$, $C_0=u+S$, and $B_0=A_0^2+t-1$ from equation (10), that operator sends $F=H_{\\ell,m-1}$ to\n$$\n[z^r]\\,E^2 A_0^{\\ell-1}F\\!\\left(B_0/A_0^2,C_0/A_0\\right).\n$$\nThe divisions use formal power series units. The specialized identities hold under evaluation in any commutative ring.",
+          "title": "Descent refinement of the parking-function peak–tie recurrence (Alexandersson, Problem 10.3)",
+          "value": "The trivariate enumerator closes under maximum-letter insertion using counts of six local types. The identities recover the paper's original recurrence upon forgetting descents."
+        },
+        "zh": {
+          "statement": "设 $\\mathrm{PF}_{n,m}$ 由字母取自 $\\{1,\\ldots,m\\}$ 的长度为 $n$ 的词 $w=w_1\\cdots w_n$ 组成，其非降重排 $b_1\\le\\cdots\\le b_n$ 满足对每个 $1\\le i\\le n$ 都有 $b_i\\le i$。记 $\\operatorname{pk}(w)$ 为满足 $w_{i-1}<w_i>w_{i+1}$ 的内部位置数，$\\operatorname{tie}(w)$ 为相邻字母相等的次数，$\\operatorname{des}(w)$ 为相邻严格下降的次数。定义\n$$\nG_{n,m}(t,u,v)=\\sum_{w\\in\\mathrm{PF}_{n,m}}t^{\\operatorname{pk}(w)}u^{\\operatorname{tie}(w)}v^{\\operatorname{des}(w)}.\n$$\n\n证明定理 1.2 有以下下降数细化。在记录插入新最大字母次数的形式幂级数中，令 $T=\\sum_{j\\ge0}u^jz^{j+1}=z/(1-uz)$ 且 $S=tz+uzT$。使用六种局部因子\n$$\n\\begin{aligned}\nL&=1+vT,& R&=1+T,\\\\\nA&=1+vS,& D&=v+vS,& C&=u+vS,\\\\\nB&=tv+v(1+v)S+v^2S^2.\n\\end{aligned}\n$$\n$L,R$ 对应左右端的间隙，$A,D,C$ 对应未配对的上升、下降及相邻相等处，$B$ 对应原词严格峰两侧的一对间隙。每个原有严格峰占用一个上升和一个下降。保留词长度为 $\\ell\\ge1$ 时，在单项式上定义\n$$\nJ_{\\ell,r}(t^pu^kv^d)\n=[z^r]\\,LR\\,A^{\\ell-1-d-k-p}D^{d-p}C^kB^p,\n$$\n并按自然数系数作加法延拓。对任意单项式采用自然数截断减法。在保留词对应的单项式上，这些指数就是各局部类型的计数。证明 $G_{n,1}=u^{n-1}$，并且当 $2\\le m\\le n$ 时，\n$$\nG_{n,m}=G_{n,m-1}+\\sum_{r=1}^{n-m+1}J_{n-r,r}(G_{n-r,m-1}).\n$$\n\n证明 $G_{n,m}(t,u,1)$ 等于原文的峰与相邻相等计数多项式 $H_{n,m}(t,u)=\\sum_{w\\in\\mathrm{PF}_{n,m}}t^{\\operatorname{pk}(w)}u^{\\operatorname{tie}(w)}$，且 $H$ 满足定理 1.2。初值为 $H_{n,1}=u^{n-1}$。递推的求和范围相同，其中 $G$ 换成 $H$，$J$ 换成式 (11) 的算子。用式 (10) 的因子 $E=1+T$、$A_0=1+S$、$C_0=u+S$、$B_0=A_0^2+t-1$，该算子将 $F=H_{\\ell,m-1}$ 映为\n$$\n[z^r]\\,E^2 A_0^{\\ell-1}F\\!\\left(B_0/A_0^2,C_0/A_0\\right).\n$$\n各除式均使用形式幂级数中的单位求逆。二变量等式可在任意交换环中代入求值。",
+          "title": "停车函数峰与相邻相等计数递推的下降数细化（Alexandersson 第 10.3 题）",
+          "value": "插入最大字母时，只需六种局部类型的计数即可得到三变量计数递推。令下降标记取一，便恢复原文递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Per Alexandersson"
+        ],
+        "locator": "§10, Problem 10.3, p. 17. Theorem 1.2 and equations (2)–(3) are on p. 2. The statistics are defined in §2, p. 3, and the insertion operator and its factors are in §5, equations (10)–(11), p. 7.",
+        "path": "README.md",
+        "prior_credit": "Per Alexandersson posed Problem 10.3 and proved the bivariate recurrence in Theorem 1.2.",
+        "revision": "902de524dadf44f1384e1faa22b4aa48ea827598",
+        "sha256": "b56bd5a6dfbed0ad73c2be1b59ffe4d7430709005e7f0f45df90e653436f5b67"
+      },
+      "state": "preparing",
+      "target_digest": "be87845d55b667f668406ba5458bfce97de36f557c0a79c4335e2c52a9f6cd52"
+    }
+  }
 }
