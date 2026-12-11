@@ -24,6 +24,30 @@
           "value": "插入最大字母时，只需六种局部类型的计数即可得到三变量计数递推。令下降标记取一，便恢复原文递推。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive length at bound one yields the all-one word. At bound equal to length the positive insertion interval has one term. The retained length is at least one and the ordinary bivariate factor has unit constant term. Natural subtraction on monomials is truncated.",
+        "correspondence": {
+          "conclusion": "The six final conjuncts assert the trivariate initial value and recurrence, specialization to the bivariate enumerator, the four equation ten factors, and the bivariate initial value and equation two recurrence using equation eleven.",
+          "correspondence": "The frozen manuscript and Target encode the same parking family, statistics, local factors and summation bounds. The six-factor solution follows the finite gap premise of the original question and recovers the full theorem that it asks to refine.",
+          "definitions": "The literal finite word family uses the original sorted-rank parking test. The three statistic definitions implement the strict interior peak and the adjacent comparison definitions on page three. The insertion and bivariate substitution operators are explicit.",
+          "hypotheses": "Lengths and alphabet bounds are positive integers with bound at most length. The recurrence requires bound at least two and sums over positive maximum multiplicities up to length minus bound plus one. The specialized equalities quantify commutative rings.",
+          "reviewer": "site-review-XBtj-_aeDJXBOBe19qZxcXtXABZKsKj50t_Wo5mIrNk",
+          "scope": "Problem 10.3 is the original external question. The neighboring Problems 10.1 and 10.2 concern noncrossing Chow polynomials and have separate statements. The bivariate antecedent is credited to Alexandersson and the explicit trivariate answer to Trureturing.",
+          "source_statement": "The sole author Per Alexandersson asks in Section ten, Problem 10.3, to refine Theorem 1.2 by descents while retaining a finite local state. The frozen manuscript specifies the concrete six-factor refinement and recovery identities."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and defines the word families, statistics, polynomials and operators directly. The formal prior solution is the fixed Trureturing theorem named in the evidence, with compilation and verification due in the topic repository CI.",
+        "domains": "Natural lengths, bounds, multiplicities and statistic exponents are used. The trivariate polynomial has natural coefficients. The bivariate formula is expressed over every commutative ring with a formal power series indeterminate.",
+        "evidence": {
+          "audit_sha256": "e06f85f700f47ee8e2cbda26ee6ae9552aca225a020cd83f6380d3d049ff0e97",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4dfa5f2c06a158c1b4970804338067ce8c61946753396347aae7097376ebf599"
+        },
+        "nonvacuity": "For each admissible length and alphabet bound the all-one word satisfies the literal parking test. The recurrence hypotheses have instances at every length at least two and each permitted retained family is nonempty.",
+        "preparer": "site-publication-902de524dadf44f1384e1faa22b4aa48ea827598",
+        "reviewer": "site-review-XBtj-_aeDJXBOBe19qZxcXtXABZKsKj50t_Wo5mIrNk",
+        "source_sha256": "b56bd5a6dfbed0ad73c2be1b59ffe4d7430709005e7f0f45df90e653436f5b67",
+        "target_digest": "be87845d55b667f668406ba5458bfce97de36f557c0a79c4335e2c52a9f6cd52"
+      },
       "source": {
         "authors": [
           "Per Alexandersson"
@@ -34,7 +58,7 @@
         "revision": "902de524dadf44f1384e1faa22b4aa48ea827598",
         "sha256": "b56bd5a6dfbed0ad73c2be1b59ffe4d7430709005e7f0f45df90e653436f5b67"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "be87845d55b667f668406ba5458bfce97de36f557c0a79c4335e2c52a9f6cd52"
     }
   }
