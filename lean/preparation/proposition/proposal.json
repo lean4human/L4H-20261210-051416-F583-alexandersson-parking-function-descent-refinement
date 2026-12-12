@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathrm{PF}_{n,m}$ be the words $w=w_1\\cdots w_n$ on $\\{1,\\ldots,m\\}$ whose nondecreasing rearrangement $b_1\\le\\cdots\\le b_n$ satisfies $b_i\\le i$ for $1\\le i\\le n$.",
+      "id": "bounded-parking-words",
+      "lean_fragment": "private def consEmbedding (a : Nat) : List Nat ↪ List Nat :=\n  ⟨(a :: ·), fun _ _ h => (List.cons.inj h).2⟩\n\nprivate def alphabetWords (m : Nat) : Nat → Finset (List Nat)\n  | 0 => {[]}\n  | n + 1 => (Finset.Icc 1 m).biUnion fun a =>\n      (alphabetWords m n).map (consEmbedding a)\n\nprivate def rankBound (s : List Nat) : Prop :=\n  ∀ i (hi : i < s.length), s[i] ≤ i + 1\n\nprivate noncomputable def boundedParkingWords (n m : Nat) : Finset (List Nat) := by\n  classical\n  exact (alphabetWords m n).filter (fun w => rankBound (List.insertionSort (· ≤ ·) w))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\operatorname{pk}(w)$ for the number of interior indices with $w_{i-1}<w_i>w_{i+1}$, $\\operatorname{tie}(w)$ for the number of adjacent equalities, and $\\operatorname{des}(w)$ for the number of strict adjacent descents. Set\n$$\nG_{n,m}(t,u,v)=\\sum_{w\\in\\mathrm{PF}_{n,m}}t^{\\operatorname{pk}(w)}u^{\\operatorname{tie}(w)}v^{\\operatorname{des}(w)}.\n$$",
+      "id": "statistics-and-enumerator",
+      "lean_fragment": "private def peaks : List Nat → Nat\n  | a :: b :: c :: cs => (if a < b ∧ c < b then 1 else 0) + peaks (b :: c :: cs)\n  | _ => 0\n\nprivate def ties (w : List Nat) : Nat :=\n  ((w.zip w.tail).filter (fun p => p.1 == p.2)).length\n\nprivate def descents (w : List Nat) : Nat :=\n  ((w.zip w.tail).filter (fun p => p.2 < p.1)).length\n\nprivate noncomputable def enumerator {R : Type} [CommSemiring R]\n    (t u v : R) (n m : Nat) : R :=\n  ∑ w ∈ boundedParkingWords n m, t ^ peaks w * u ^ ties w * v ^ descents w\n\nprivate abbrev ParkingDescentPolynomial := MvPolynomial (Fin 3) ℕ\n\nprivate noncomputable def parkingPolynomial (n m : Nat) : ParkingDescentPolynomial :=\n  enumerator (MvPolynomial.X 0) (MvPolynomial.X 1) (MvPolynomial.X 2) n m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the formal series for inserting copies of a new maximum, set $T=\\sum_{j\\ge0}u^jz^{j+1}=z/(1-uz)$ and $S=tz+uzT$. Use the six local factors\n$$\n\\begin{aligned}\nL&=1+vT,& R&=1+T,\\\\\nA&=1+vS,& D&=v+vS,& C&=u+vS,\\\\\nB&=tv+v(1+v)S+v^2S^2.\n\\end{aligned}\n$$\nHere $L,R$ are for the left and right boundary gaps, $A,D,C$ are for unpaired ascents, descents and ties, and $B$ is for the two gaps at an old peak. Each old strict peak consumes one ascent and one descent. For retained length $\\ell\\ge1$, define $J_{\\ell,r}$ on a monomial by\n$$\nJ_{\\ell,r}(t^pu^kv^d)\n=[z^r]\\,LR\\,A^{\\ell-1-d-k-p}D^{d-p}C^kB^p,\n$$\nand extend it additively with natural coefficients. Use truncated subtraction on arbitrary monomials. On a retained word the exponents count local types.",
+      "id": "finite-gap-insertion",
+      "lean_fragment": "private noncomputable def boundarySeries {R : Type} [CommSemiring R] (u : R) : R⟦X⟧ :=\n  mk (fun j => u ^ j) * X\n\nprivate noncomputable def occupiedSeries {R : Type} [CommSemiring R] (t u : R) : R⟦X⟧ :=\n  C t * X + C u * X ^ 2 * mk (fun j => u ^ j)\n\nprivate noncomputable def singleSeries {R : Type} [CommSemiring R] (t u v weight : R) : R⟦X⟧ :=\n  C weight + C v * occupiedSeries t u\n\n/-- Ordered boundary factors, three unpaired comparisons, and one factor per peak. -/\nprivate noncomputable def gapKernel {R : Type} [CommSemiring R] (t u v : R)\n    (ℓ p k d : Nat) : R⟦X⟧ :=\n  (1 + C v * boundarySeries u) * (1 + boundarySeries u) *\n    singleSeries t u v 1 ^ (ℓ - 1 - d - k - p) *\n    singleSeries t u v v ^ (d - p) *\n    singleSeries t u v u ^ k *\n    (C (t * v) + C v * (1 + C v) * occupiedSeries t u +\n      (C v) ^ 2 * (occupiedSeries t u) ^ 2) ^ p\n\nprivate noncomputable def insertionOperator (ℓ r : Nat) :\n    ParkingDescentPolynomial →+ ParkingDescentPolynomial :=\n  AddMonoidAlgebra.liftNC (Nat.castAddMonoidHom ParkingDescentPolynomial) fun a =>\n    coeff r (gapKernel (MvPolynomial.X 0) (MvPolynomial.X 1) (MvPolynomial.X 2)\n      ℓ (a.toAdd 0) (a.toAdd 1) (a.toAdd 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $G_{n,1}=u^{n-1}$ and, for $2\\le m\\le n$,",
+      "id": "trivariate-base",
+      "lean_fragment": "(∀ n : Nat, 1 ≤ n →\n      parkingPolynomial n 1 = (MvPolynomial.X (1 : Fin 3)) ^ (n - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and, for $2\\le m\\le n$,\n$$\nG_{n,m}=G_{n,m-1}+\\sum_{r=1}^{n-m+1}J_{n-r,r}(G_{n-r,m-1}).\n$$",
+      "id": "trivariate-recurrence",
+      "lean_fragment": "(∀ n m : Nat, 2 ≤ m → m ≤ n →\n      parkingPolynomial n m = parkingPolynomial n (m - 1) +\n        ∑ r ∈ Finset.Icc 1 (n - m + 1),\n          insertionOperator (n - r) r (parkingPolynomial (n - r) (m - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $G_{n,m}(t,u,1)$ equals the peak–tie enumerator $H_{n,m}(t,u)=\\sum_{w\\in\\mathrm{PF}_{n,m}}t^{\\operatorname{pk}(w)}u^{\\operatorname{tie}(w)}$ and that $H$ satisfies Theorem 1.2.",
+      "id": "descent-specialization",
+      "lean_fragment": "(∀ n m : Nat, 1 ≤ m → m ≤ n →\n      MvPolynomial.eval₂Hom (Nat.castRingHom (MvPolynomial (Fin 2) S))\n        ![MvPolynomial.X 0, MvPolynomial.X 1, 1] (parkingPolynomial n m) =\n        (bivariatePolynomial n m : MvPolynomial (Fin 2) S))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With the factors $E=1+T$, $A_0=1+S$, $C_0=u+S$, and $B_0=A_0^2+t-1$ from equation (10)",
+      "id": "equation-ten-factors",
+      "lean_fragment": "(∀ (t u : S),\n      let inverse := mk (fun j => u ^ j)\n      let A := 1 + C t * X + C u * X ^ 2 * inverse\n      bivarE u = 1 + X * inverse ∧ bivarA t u = A ∧\n        bivarC t u = C u + C t * X + C u * X ^ 2 * inverse ∧\n        bivarB t u = A ^ 2 + C t - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its initial value is $H_{n,1}=u^{n-1}$",
+      "id": "bivariate-base",
+      "lean_fragment": "(∀ (t u : S) (n : Nat), 1 ≤ n →\n      enumerator t u 1 n 1 = u ^ (n - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and its recurrence has the same bounds with $H$ in place of $G$ and the operator of equation (11) in place of $J$. With the factors $E=1+T$, $A_0=1+S$, $C_0=u+S$, and $B_0=A_0^2+t-1$ from equation (10), that operator sends $F=H_{\\ell,m-1}$ to\n$$\n[z^r]\\,E^2 A_0^{\\ell-1}F\\!\\left(B_0/A_0^2,C_0/A_0\\right).\n$$\nThe divisions use formal power series units. The specialized identities hold under evaluation in any commutative ring.",
+      "id": "bivariate-recurrence-equation-eleven",
+      "lean_fragment": "(∀ (t u : S) (n m : Nat), 2 ≤ m → m ≤ n →\n      enumerator t u 1 n m = enumerator t u 1 n (m - 1) +\n        ∑ r ∈ Finset.Icc 1 (n - m + 1), insertEq11 t u (n - r) (m - 1) r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that operator sends $F=H_{\\ell,m-1}$ to\n$$\n[z^r]\\,E^2 A_0^{\\ell-1}F\\!\\left(B_0/A_0^2,C_0/A_0\\right).\n$$\nThe divisions use formal power series units.",
+      "id": "equation-eleven-operator",
+      "lean_fragment": "private noncomputable def insertEq11 {S : Type} [CommRing S]\n    (t u : S) (ℓ m r : Nat) : S :=\n  let A := bivarA t u\n  let inverse := invOfUnit A 1\n  let substitution := MvPolynomial.eval₂Hom C ![\n    bivarB t u * inverse ^ 2, bivarC t u * inverse]\n  coeff r (bivarE u ^ 2 * A ^ (ℓ - 1) * substitution (bivariatePolynomial ℓ m))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2983fabc981eed6178d286f0d55e1f10a8b8101e",
+  "reading": {
+    "en": {
+      "contribution": "The proposition gives the six local factors and the insertion recurrence for the polynomial that counts strict interior peaks, adjacent equalities and strict adjacent descents. It includes the initial value and recovers the original peak and tie recurrence by assigning unit weight to descents.",
+      "credit": "Per Alexandersson posed the third problem in Section Ten of the September 2026 version of his paper on parking functions and Chow polynomials. He proved the original recurrence for peaks and adjacent equalities. Trureturing records the explicit descent refinement and its Lean proof in the fixed problem dossier and Blueprint.",
+      "motivation": "Bounding the alphabet lets the recurrence separate parking words by the number of occurrences of the largest allowed letter. The question asks whether strict descents can be recorded with peaks and adjacent equalities using a fixed collection of local gap types.",
+      "statement": "Let $\\mathrm{PF}_{n,m}$ be the words $w=w_1\\cdots w_n$ on $\\{1,\\ldots,m\\}$ whose nondecreasing rearrangement $b_1\\le\\cdots\\le b_n$ satisfies $b_i\\le i$ for $1\\le i\\le n$. Write $\\operatorname{pk}(w)$ for the number of interior indices with $w_{i-1}<w_i>w_{i+1}$, $\\operatorname{tie}(w)$ for the number of adjacent equalities, and $\\operatorname{des}(w)$ for the number of strict adjacent descents. Set\n$$\nG_{n,m}(t,u,v)=\\sum_{w\\in\\mathrm{PF}_{n,m}}t^{\\operatorname{pk}(w)}u^{\\operatorname{tie}(w)}v^{\\operatorname{des}(w)}.\n$$\n\nProve the following descent refinement of Theorem 1.2. In the formal series for inserting copies of a new maximum, set $T=\\sum_{j\\ge0}u^jz^{j+1}=z/(1-uz)$ and $S=tz+uzT$. Use the six local factors\n$$\n\\begin{aligned}\nL&=1+vT,& R&=1+T,\\\\\nA&=1+vS,& D&=v+vS,& C&=u+vS,\\\\\nB&=tv+v(1+v)S+v^2S^2.\n\\end{aligned}\n$$\nHere $L,R$ are for the left and right boundary gaps, $A,D,C$ are for unpaired ascents, descents and ties, and $B$ is for the two gaps at an old peak. Each old strict peak consumes one ascent and one descent. For retained length $\\ell\\ge1$, define $J_{\\ell,r}$ on a monomial by\n$$\nJ_{\\ell,r}(t^pu^kv^d)\n=[z^r]\\,LR\\,A^{\\ell-1-d-k-p}D^{d-p}C^kB^p,\n$$\nand extend it additively with natural coefficients. Use truncated subtraction on arbitrary monomials. On a retained word the exponents count local types. Show that $G_{n,1}=u^{n-1}$ and, for $2\\le m\\le n$,\n$$\nG_{n,m}=G_{n,m-1}+\\sum_{r=1}^{n-m+1}J_{n-r,r}(G_{n-r,m-1}).\n$$\n\nShow that $G_{n,m}(t,u,1)$ equals the peak–tie enumerator $H_{n,m}(t,u)=\\sum_{w\\in\\mathrm{PF}_{n,m}}t^{\\operatorname{pk}(w)}u^{\\operatorname{tie}(w)}$ and that $H$ satisfies Theorem 1.2. Its initial value is $H_{n,1}=u^{n-1}$, and its recurrence has the same bounds with $H$ in place of $G$ and the operator of equation (11) in place of $J$. With the factors $E=1+T$, $A_0=1+S$, $C_0=u+S$, and $B_0=A_0^2+t-1$ from equation (10), that operator sends $F=H_{\\ell,m-1}$ to\n$$\n[z^r]\\,E^2 A_0^{\\ell-1}F\\!\\left(B_0/A_0^2,C_0/A_0\\right).\n$$\nThe divisions use formal power series units. The specialized identities hold under evaluation in any commutative ring.",
+      "title": "Descent refinement of the parking-function peak–tie recurrence (Alexandersson, Problem 10.3)"
+    },
+    "zh": {
+      "contribution": "登记命题给出同时记录严格峰、相邻相等和严格下降的计数多项式的六个局部因子及插入递推。命题还给出初值，并在下降标记取一时恢复原文的峰与相邻相等递推。",
+      "credit": "佩尔·亚历山德松在二零二六年九月版的停车函数与 Chow 多项式论文第十节提出第三题，并证明峰与相邻相等的原始递推。Trureturing 的固定档案与 Blueprint 登记了具体的下降数细化及其 Lean 证明。",
+      "motivation": "限制字母上界后，可以按最大字母出现的次数划分停车词。原题要求在记录严格峰和相邻相等的同时加入严格下降数，并使递推只依赖固定的有限种局部间隙类型。",
+      "statement": "设 $\\mathrm{PF}_{n,m}$ 由字母取自 $\\{1,\\ldots,m\\}$ 的长度为 $n$ 的词 $w=w_1\\cdots w_n$ 组成，其非降重排 $b_1\\le\\cdots\\le b_n$ 满足对每个 $1\\le i\\le n$ 都有 $b_i\\le i$。记 $\\operatorname{pk}(w)$ 为满足 $w_{i-1}<w_i>w_{i+1}$ 的内部位置数，$\\operatorname{tie}(w)$ 为相邻字母相等的次数，$\\operatorname{des}(w)$ 为相邻严格下降的次数。定义\n$$\nG_{n,m}(t,u,v)=\\sum_{w\\in\\mathrm{PF}_{n,m}}t^{\\operatorname{pk}(w)}u^{\\operatorname{tie}(w)}v^{\\operatorname{des}(w)}.\n$$\n\n证明定理 1.2 有以下下降数细化。在记录插入新最大字母次数的形式幂级数中，令 $T=\\sum_{j\\ge0}u^jz^{j+1}=z/(1-uz)$ 且 $S=tz+uzT$。使用六种局部因子\n$$\n\\begin{aligned}\nL&=1+vT,& R&=1+T,\\\\\nA&=1+vS,& D&=v+vS,& C&=u+vS,\\\\\nB&=tv+v(1+v)S+v^2S^2.\n\\end{aligned}\n$$\n$L,R$ 对应左右端的间隙，$A,D,C$ 对应未配对的上升、下降及相邻相等处，$B$ 对应原词严格峰两侧的一对间隙。每个原有严格峰占用一个上升和一个下降。保留词长度为 $\\ell\\ge1$ 时，在单项式上定义\n$$\nJ_{\\ell,r}(t^pu^kv^d)\n=[z^r]\\,LR\\,A^{\\ell-1-d-k-p}D^{d-p}C^kB^p,\n$$\n并按自然数系数作加法延拓。对任意单项式采用自然数截断减法。在保留词对应的单项式上，这些指数就是各局部类型的计数。证明 $G_{n,1}=u^{n-1}$，并且当 $2\\le m\\le n$ 时，\n$$\nG_{n,m}=G_{n,m-1}+\\sum_{r=1}^{n-m+1}J_{n-r,r}(G_{n-r,m-1}).\n$$\n\n证明 $G_{n,m}(t,u,1)$ 等于原文的峰与相邻相等计数多项式 $H_{n,m}(t,u)=\\sum_{w\\in\\mathrm{PF}_{n,m}}t^{\\operatorname{pk}(w)}u^{\\operatorname{tie}(w)}$，且 $H$ 满足定理 1.2。初值为 $H_{n,1}=u^{n-1}$。递推的求和范围相同，其中 $G$ 换成 $H$，$J$ 换成式 (11) 的算子。用式 (10) 的因子 $E=1+T$、$A_0=1+S$、$C_0=u+S$、$B_0=A_0^2+t-1$，该算子将 $F=H_{\\ell,m-1}$ 映为\n$$\n[z^r]\\,E^2 A_0^{\\ell-1}F\\!\\left(B_0/A_0^2,C_0/A_0\\right).\n$$\n各除式均使用形式幂级数中的单位求逆。二变量等式可在任意交换环中代入求值。",
+      "title": "停车函数峰与相邻相等计数递推的下降数细化（Alexandersson 第 10.3 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051416-F583-alexandersson-parking-function-descent-refinement",
+  "review_scope": {
+    "boundary_cases": "Positive length at bound one yields the all-one word. At bound equal to length the positive insertion interval has one term. The retained length is at least one and the ordinary bivariate factor has unit constant term. Natural subtraction on monomials is truncated.",
+    "correspondence": {
+      "conclusion": "The six final conjuncts assert the trivariate initial value and recurrence, specialization to the bivariate enumerator, the four equation ten factors, and the bivariate initial value and equation two recurrence using equation eleven.",
+      "correspondence": "The frozen manuscript and Target encode the same parking family, statistics, local factors and summation bounds. The six-factor solution follows the finite gap premise of the original question and recovers the full theorem that it asks to refine.",
+      "definitions": "The literal finite word family uses the original sorted-rank parking test. The three statistic definitions implement the strict interior peak and the adjacent comparison definitions on page three. The insertion and bivariate substitution operators are explicit.",
+      "hypotheses": "Lengths and alphabet bounds are positive integers with bound at most length. The recurrence requires bound at least two and sums over positive maximum multiplicities up to length minus bound plus one. The specialized equalities quantify commutative rings.",
+      "reviewer": "site-review-g_kOlI8WVgHKzxFFlQIlA09lEMRHdIPVDA6Egeq5fFE",
+      "scope": "Problem 10.3 is Per Alexandersson's independent question on refining the peak and tie recurrence by strict descents. Problems 10.1 and 10.2 have independent statements about noncrossing partition lattice Chow polynomials. Alexandersson proved the bivariate recurrence and the Trureturing dossier records the explicit refinement and Lean proof.",
+      "source_statement": "The sole author Per Alexandersson asks in Section ten, Problem 10.3, to refine Theorem 1.2 by descents while retaining a finite local state. The frozen manuscript specifies the concrete six-factor refinement and recovery identities."
+    },
+    "dependencies": "The target defines the parking family, statistics, polynomials and operators using Mathlib. Eight formal-series definitions use noncomputable in response to the original contribution check. The cited Trureturing theorem supplies all six conjuncts, with admission and proof checks assigned to the topic repository CI.",
+    "domains": "Natural lengths, bounds, multiplicities and statistic exponents are used. The trivariate polynomial has natural coefficients. The bivariate formula is expressed over every commutative ring with a formal power series indeterminate.",
+    "nonvacuity": "For each admissible length and alphabet bound the all-one word satisfies the literal parking test. The recurrence hypotheses have instances at every length at least two and each permitted retained family is nonempty.",
+    "preparer": "site-publication-2983fabc981eed6178d286f0d55e1f10a8b8101e",
+    "reviewer": "site-review-g_kOlI8WVgHKzxFFlQIlA09lEMRHdIPVDA6Egeq5fFE",
+    "source_sha256": "9627ee4ee28fc09f2cb7fd8f7eb3c5e892956f30260bb1c96fb0dd5b639da24c",
+    "target_digest": "e06e51f369901b7d78ede37f1816fc2b15cb7b48d608bad68f10703a110b8453"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Per Alexandersson"
+    ],
+    "locator": "§10, Problem 10.3, p. 17. Theorem 1.2 and equations (2)–(3) are on p. 2. The statistics are defined in §2, p. 3, and the insertion operator and its factors are in §5, equations (10)–(11), p. 7.",
+    "path": "README.md",
+    "prior_credit": "Per Alexandersson posed Problem 10.3 and proved the bivariate recurrence in Theorem 1.2.",
+    "revision": "2983fabc981eed6178d286f0d55e1f10a8b8101e",
+    "sha256": "9627ee4ee28fc09f2cb7fd8f7eb3c5e892956f30260bb1c96fb0dd5b639da24c"
+  },
+  "source_digest": "9627ee4ee28fc09f2cb7fd8f7eb3c5e892956f30260bb1c96fb0dd5b639da24c",
+  "sources": {
+    "README.md": {
+      "sha256": "9627ee4ee28fc09f2cb7fd8f7eb3c5e892956f30260bb1c96fb0dd5b639da24c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen PowerSeries\n\nprivate def consEmbedding (a : Nat) : List Nat ↪ List Nat :=\n  ⟨(a :: ·), fun _ _ h => (List.cons.inj h).2⟩\n\nprivate def alphabetWords (m : Nat) : Nat → Finset (List Nat)\n  | 0 => {[]}\n  | n + 1 => (Finset.Icc 1 m).biUnion fun a =>\n      (alphabetWords m n).map (consEmbedding a)\n\nprivate def rankBound (s : List Nat) : Prop :=\n  ∀ i (hi : i < s.length), s[i] ≤ i + 1\n\nprivate noncomputable def boundedParkingWords (n m : Nat) : Finset (List Nat) := by\n  classical\n  exact (alphabetWords m n).filter (fun w => rankBound (List.insertionSort (· ≤ ·) w))\n\nprivate def peaks : List Nat → Nat\n  | a :: b :: c :: cs => (if a < b ∧ c < b then 1 else 0) + peaks (b :: c :: cs)\n  | _ => 0\n\nprivate def ties (w : List Nat) : Nat :=\n  ((w.zip w.tail).filter (fun p => p.1 == p.2)).length\n\nprivate def descents (w : List Nat) : Nat :=\n  ((w.zip w.tail).filter (fun p => p.2 < p.1)).length\n\nprivate noncomputable def enumerator {R : Type} [CommSemiring R]\n    (t u v : R) (n m : Nat) : R :=\n  ∑ w ∈ boundedParkingWords n m, t ^ peaks w * u ^ ties w * v ^ descents w\n\nprivate abbrev ParkingDescentPolynomial := MvPolynomial (Fin 3) ℕ\n\nprivate noncomputable def parkingPolynomial (n m : Nat) : ParkingDescentPolynomial :=\n  enumerator (MvPolynomial.X 0) (MvPolynomial.X 1) (MvPolynomial.X 2) n m\n\nprivate noncomputable def boundarySeries {R : Type} [CommSemiring R] (u : R) : R⟦X⟧ :=\n  mk (fun j => u ^ j) * X\n\nprivate noncomputable def occupiedSeries {R : Type} [CommSemiring R] (t u : R) : R⟦X⟧ :=\n  C t * X + C u * X ^ 2 * mk (fun j => u ^ j)\n\nprivate noncomputable def singleSeries {R : Type} [CommSemiring R] (t u v weight : R) : R⟦X⟧ :=\n  C weight + C v * occupiedSeries t u\n\n/-- Ordered boundary factors, three unpaired comparisons, and one factor per peak. -/\nprivate noncomputable def gapKernel {R : Type} [CommSemiring R] (t u v : R)\n    (ℓ p k d : Nat) : R⟦X⟧ :=\n  (1 + C v * boundarySeries u) * (1 + boundarySeries u) *\n    singleSeries t u v 1 ^ (ℓ - 1 - d - k - p) *\n    singleSeries t u v v ^ (d - p) *\n    singleSeries t u v u ^ k *\n    (C (t * v) + C v * (1 + C v) * occupiedSeries t u +\n      (C v) ^ 2 * (occupiedSeries t u) ^ 2) ^ p\n\nprivate noncomputable def insertionOperator (ℓ r : Nat) :\n    ParkingDescentPolynomial →+ ParkingDescentPolynomial :=\n  AddMonoidAlgebra.liftNC (Nat.castAddMonoidHom ParkingDescentPolynomial) fun a =>\n    coeff r (gapKernel (MvPolynomial.X 0) (MvPolynomial.X 1) (MvPolynomial.X 2)\n      ℓ (a.toAdd 0) (a.toAdd 1) (a.toAdd 2))\n\nprivate noncomputable def bivarE {S : Type} [CommRing S] (u : S) : S⟦X⟧ :=\n  1 + boundarySeries u\n\nprivate noncomputable def bivarA {S : Type} [CommRing S] (t u : S) : S⟦X⟧ :=\n  1 + occupiedSeries t u\n\nprivate noncomputable def bivarC {S : Type} [CommRing S] (t u : S) : S⟦X⟧ :=\n  C u + occupiedSeries t u\n\nprivate noncomputable def bivarB {S : Type} [CommRing S] (t u : S) : S⟦X⟧ :=\n  bivarA t u ^ 2 + C t - 1\n\nprivate noncomputable def bivariatePolynomial {S : Type} [CommRing S]\n    (n m : Nat) : MvPolynomial (Fin 2) S :=\n  enumerator (MvPolynomial.X 0) (MvPolynomial.X 1) 1 n m\n\n/-- The operator in equation (11), with the formal inverse of A at degree zero equal to one. -/\nprivate noncomputable def insertEq11 {S : Type} [CommRing S]\n    (t u : S) (ℓ m r : Nat) : S :=\n  let A := bivarA t u\n  let inverse := invOfUnit A 1\n  let substitution := MvPolynomial.eval₂Hom C ![\n    bivarB t u * inverse ^ 2, bivarC t u * inverse]\n  coeff r (bivarE u ^ 2 * A ^ (ℓ - 1) * substitution (bivariatePolynomial ℓ m))\n\n/-- Problem 10.3 and the recovery of equations (2), (3), (10), and (11). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type) [CommRing S],\n    (∀ n : Nat, 1 ≤ n →\n      parkingPolynomial n 1 = (MvPolynomial.X (1 : Fin 3)) ^ (n - 1)) ∧\n    (∀ n m : Nat, 2 ≤ m → m ≤ n →\n      parkingPolynomial n m = parkingPolynomial n (m - 1) +\n        ∑ r ∈ Finset.Icc 1 (n - m + 1),\n          insertionOperator (n - r) r (parkingPolynomial (n - r) (m - 1))) ∧\n    (∀ n m : Nat, 1 ≤ m → m ≤ n →\n      MvPolynomial.eval₂Hom (Nat.castRingHom (MvPolynomial (Fin 2) S))\n        ![MvPolynomial.X 0, MvPolynomial.X 1, 1] (parkingPolynomial n m) =\n        (bivariatePolynomial n m : MvPolynomial (Fin 2) S)) ∧\n    (∀ (t u : S),\n      let inverse := mk (fun j => u ^ j)\n      let A := 1 + C t * X + C u * X ^ 2 * inverse\n      bivarE u = 1 + X * inverse ∧ bivarA t u = A ∧\n        bivarC t u = C u + C t * X + C u * X ^ 2 * inverse ∧\n        bivarB t u = A ^ 2 + C t - 1) ∧\n    (∀ (t u : S) (n : Nat), 1 ≤ n →\n      enumerator t u 1 n 1 = u ^ (n - 1)) ∧\n    (∀ (t u : S) (n m : Nat), 2 ≤ m → m ≤ n →\n      enumerator t u 1 n m = enumerator t u 1 n (m - 1) +\n        ∑ r ∈ Finset.Icc 1 (n - m + 1), insertEq11 t u (n - r) (m - 1) r)\n",
+    "state": "preparing",
+    "target_digest": "e06e51f369901b7d78ede37f1816fc2b15cb7b48d608bad68f10703a110b8453"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length one and bound one are allowed. The recursive set at length zero supplies the construction of positive-length lists and the index predicate has no out-of-range accesses.",
+      "clause": "bounded-parking-words",
+      "conclusion": "The filtered finite set is exactly the bounded parking-word family defined on pages one and seven of the paper, with each word counted once.",
+      "definitions": "The recursive finite set of lists chooses each letter from the inclusive interval from one to m. The insertion sort produces the nondecreasing rearrangement and rankBound expresses the paper’s one-based inequality using a zero-based index.",
+      "dependencies": "The construction uses finite intervals, injective cons embeddings, list insertion sort and a decidable rank predicate from Mathlib.",
+      "hypotheses": "The alphabet interval itself gives positivity and the upper bound of each letter. The base takes positive lengths, the specialization uses the full bounded parking-word range, and the recurrence starts at upper bound two.",
+      "nonvacuity": "For all admissible lengths and bounds the word consisting entirely of ones belongs to the finite set, so the family is nonempty.",
+      "quantifiers": "The family is indexed by every positive length and every bound between one and that length. The rank test ranges over every position of the rearranged word.",
+      "scope_and_credit": "Alexandersson defines parking functions in Section one and their bounded family in Section five. This is the shared domain of his Theorem 1.2 and Problem 10.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Words shorter than three have no interior peak. Words of length one have neither ties nor descents, so their monomial has unit weight.",
+      "clause": "statistics-and-enumerator",
+      "conclusion": "The finite sum contributes precisely one monomial per word with the three statistic exponents. The polynomial coefficients count multiplicities and preserve all three distributions.",
+      "definitions": "The recursive peak counter tests the strict comparisons on consecutive triples. Zipping the word with its tail gives exactly the adjacent pairs, and the equality and decreasing predicates count ties and descents respectively.",
+      "dependencies": "Mathlib supplies finite sums, list zip and multivariate polynomials. The literal counts and finite set are defined in the frozen target itself.",
+      "hypotheses": "The statistics use the strict interior peak convention on page three and strict adjacent descents. The three formal variables occur in positions zero, one and two in the natural-coefficient polynomial.",
+      "nonvacuity": "The nonempty family contains an all-one word of every admissible positive length, whose monomial has zero peak and descent exponents.",
+      "quantifiers": "The peak, tie and descent counts range over each literal word in the finite bounded family of each admissible length and alphabet bound.",
+      "scope_and_credit": "The statistics are from Section two and Section 2.1 of Alexandersson’s paper. The third marker is the refinement explicitly requested in Problem 10.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty gaps contribute the surviving old comparison. For retained length one both endpoints are present and all internal exponents vanish. Extraction also makes sense at degree zero.",
+      "clause": "finite-gap-insertion",
+      "conclusion": "The unpaired ascent exponent deducts descents, ties and one ascent for each old peak. The unpaired descent exponent deducts one descent per peak. An occupied left endpoint contributes a descent, and the paired factor accounts for the two orientations of a one-sided insertion.",
+      "definitions": "The boundary series is the geometric series shifted by one degree. The occupied series gives a singleton peak and longer blocks with ties. The six ordered kernel factors and the natural additive extension give exactly the stated coefficient operator.",
+      "dependencies": "PowerSeries.mk and coefficient extraction encode the series, while AddMonoidAlgebra.liftNC extends the operator additively. The noncomputable modifiers implement the original job's diagnostic for formal-series arithmetic.",
+      "hypotheses": "Every valid retained word has one more gap than its length. Each old strict peak consumes one ascent and one descent, leaving the displayed nonnegative counts for the unpaired comparisons. The general polynomial operator uses natural truncated subtraction.",
+      "nonvacuity": "The local factors are defined over a commutative semiring and natural coefficient polynomials. Even a retained all-one word has its two endpoint factors and a finite set of internal tie factors.",
+      "quantifiers": "The operator is defined for any retained length and degree of insertion, with the mathematical recurrence using positive retained length. Each monomial has three natural statistic exponents.",
+      "scope_and_credit": "Problem 10.3 asks for a finite local state. The six factors are the concrete Trureturing solution recorded in the dossier and Blueprint, extending the author’s four factors from equation (10).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the exponent is zero and the polynomial is one, consistent with the one-letter parking word.",
+      "clause": "trivariate-base",
+      "conclusion": "The sole word has exactly length minus one adjacent equalities and no strict peaks or strict descents, giving the requested single monomial.",
+      "definitions": "The literal enumeration and variable numbering make the second multivariate indeterminate the marker of adjacent equalities.",
+      "dependencies": "The equality refers to parkingPolynomial and the explicit finite word and statistic definitions. Its proof is one of the fixed upstream result conjuncts.",
+      "hypotheses": "For a positive length at bound one every letter must be one. Its sorted ranks satisfy the parking inequality without any extra condition.",
+      "nonvacuity": "The unique all-one word exists for every positive length, so the initial-value statement is about an actual enumerator.",
+      "quantifiers": "The first conjunct quantifies every natural length with the lower bound one and fixes the alphabet bound at one.",
+      "scope_and_credit": "The initial value is the trivariate extension of Alexandersson’s equation (3), whose proof on page eight uses exactly the all-one word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m equal to n the sum has exactly one positive multiplicity. At m equal to two the longest admissible insertion retains one letter, and the endpoint kernel remains meaningful.",
+      "clause": "trivariate-recurrence",
+      "conclusion": "The term at multiplicity zero is the same-length polynomial with the upper bound reduced by one. Each positive multiplicity contributes the insertion operator on the shorter polynomial at reduced bound.",
+      "definitions": "The polynomials are the literal word enumerators, and insertionOperator extracts the stated coefficient from the six-factor kernel at the retained length.",
+      "dependencies": "The equality uses the local insertion operator, finite sums and the parking enumerator. Page eight supplies the original multiplicity partition and the fixed upstream theorem supplies the refined equality.",
+      "hypotheses": "The first copy of the maximum in sorted order has rank n minus r plus one. The parking inequality gives the upper bound on r and guarantees the retained length is at least m minus one.",
+      "nonvacuity": "There are admissible data for every length at least two, and the finite word family contains all ones. The range of positive multiplicities is nonempty under the stated recurrence hypotheses.",
+      "quantifiers": "The second conjunct ranges over every natural n and m with the alphabet bound between two and the length. The finite interval ranges inclusively over all positive insertion multiplicities through n minus m plus one.",
+      "scope_and_credit": "This is the requested finite-state descent refinement of Theorem 1.2. The concrete trivariate identity is credited to the fixed Trureturing prior solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This equality includes bound one, length one and the full parking family when the alphabet bound equals the length.",
+      "clause": "descent-specialization",
+      "conclusion": "The specialized polynomial equals the bivariatePolynomial, whose defining finite enumeration has precisely the paper’s peak and tie weights.",
+      "definitions": "The evaluation homomorphism maps natural coefficients into the two-variable polynomial ring, keeps the peak and tie variables and maps the descent variable to one.",
+      "dependencies": "MvPolynomial.eval₂Hom preserves the peak and tie indeterminates and Nat.castRingHom changes the coefficient ring. The upstream equality takes unrestricted natural indices and the bridge introduces both frozen bounds.",
+      "hypotheses": "The family is the identical bounded parking-word set on both sides. Taking the descent marker to one assigns unit weight to every descent count.",
+      "nonvacuity": "The coefficient ring can be the integers and the all-one word exists at every admissible bound, so the universal quantification has concrete instances.",
+      "quantifiers": "The third conjunct covers each positive length and valid bound, in every commutative coefficient ring quantified by the outer target.",
+      "scope_and_credit": "The peak and tie polynomial is Alexandersson’s definition on page two. Recovering it when the descent marker is one is part of the requested refinement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term of the ordinary factor is one and that of the endpoint factor is one. The constant term of the paired factor is the peak marker, corresponding to an untouched old peak.",
+      "clause": "equation-ten-factors",
+      "conclusion": "The four equalities give the endpoint, ordinary gap, tie gap and paired peak factors of equation (10), with the paired factor equal to the square of the ordinary factor plus the peak marker minus one.",
+      "definitions": "The geometric series has coefficient at degree j equal to the j-th power of the tie marker. Its shift by one gives T and its shift by two with tie factor gives the longer occupied-block contributions.",
+      "dependencies": "PowerSeries.mk and coefficient-ring constants express the geometric inverse and the four explicitly defined bivariate factors. The upstream result records the corresponding equation (10) equalities.",
+      "hypotheses": "Both the geometric denominator and the ordinary gap factor have constant term one. The latter is formally invertible in the coefficient ring, and ring subtraction expresses the correction for the untouched peak.",
+      "nonvacuity": "All choices of marker values are allowed, including integer values zero and one. No analytic convergence or nonzero numerical denominator assumption is needed.",
+      "quantifiers": "The fourth conjunct quantifies every pair of marker values in each commutative coefficient ring, with the power series variable remaining formal.",
+      "scope_and_credit": "Equation (10) is from Alexandersson, page seven. The four series recover the original local state when the additional descent marker takes unit value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length one, the exponent vanishes. The formula is a ring identity, including when the tie marker is zero.",
+      "clause": "bivariate-base",
+      "conclusion": "Its weight is the tie marker to the power length minus one. This is equation (3) of Theorem 1.2 under coefficient-ring evaluation.",
+      "definitions": "The enumerator at unit descent marker is the evaluation of the peak and tie polynomial, and the upper bound is fixed at one.",
+      "dependencies": "The finite enumerator and ring powers suffice to express the equality. The fifth conjunct of the fixed upstream result provides the corresponding evaluated identity.",
+      "hypotheses": "The only admissible positive-length word at bound one is the constant word of ones, satisfying the parking rank condition.",
+      "nonvacuity": "The unique valid word is present for every allowed index, and arbitrary integer evaluations provide ordinary concrete instances.",
+      "quantifiers": "The fifth conjunct covers every positive length and all peak and tie marker values in each commutative ring of the outer quantifier.",
+      "scope_and_credit": "Alexandersson proved the bivariate initial condition on page eight. The frozen proposition explicitly includes its recovery as part of Problem 10.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper bound equal to the length gives a single positive insertion term. The case retaining one letter gives ordinary factor exponent zero. Both are included by the finite interval.",
+      "clause": "bivariate-recurrence-equation-eleven",
+      "conclusion": "The evaluated bivariate enumerator equals the zero-copy term and the sum of equation (11) applied to shorter enumerators at the reduced alphabet bound. This recovers precisely equation (2) of Theorem 1.2.",
+      "definitions": "The target’s insertEq11 defines the series substitution using bivarB times the square of the formal inverse of bivarA and bivarC times that inverse. It multiplies by the squared endpoint factor and the ordinary factor to the retained length minus one before extracting the coefficient.",
+      "dependencies": "The equality uses power-series invOfUnit with unit constant one, polynomial eval₂Hom, the four bivariate factors and the literal enumerator. The fixed upstream result provides the corresponding recurrence with its formal-series operator.",
+      "hypotheses": "The positive multiplicity bound ensures the retained length is positive. The ordinary factor is a power series unit with constant one, so inverse and substitution are defined in the formal series ring.",
+      "nonvacuity": "The indexing hypotheses are realized already at length two and bound two. There are valid retained words at each admissible insertion size, including constant words of ones.",
+      "quantifiers": "The sixth conjunct covers every natural length and alphabet bound between two and the length and all marker values in every commutative ring. The summation uses all positive admissible insertion sizes.",
+      "scope_and_credit": "Equations (2) and (11), with their finite gap argument on pages seven and eight, belong to Alexandersson. The recovery is included in the prior Trureturing descent-refinement result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the retained length is one the ordinary factor has exponent zero. The formal coefficient extraction is defined at every nonnegative insertion degree.",
+      "clause": "equation-eleven-operator",
+      "conclusion": "The operator extracts the insertion coefficient from the substituted enumerator multiplied by the endpoint factor squared and the ordinary factor raised to retained length minus one.",
+      "definitions": "The input polynomial is the literal bivariate enumerator at the retained indices. The substitution sends the first variable to the paired peak factor times the squared inverse and the second to the tie factor times the inverse. The constant coefficient map embeds ring elements as series.",
+      "dependencies": "The exact frozen definition uses bivarE, bivarA, bivarB, bivarC, bivariatePolynomial, PowerSeries.invOfUnit and MvPolynomial.eval₂Hom from Mathlib.",
+      "hypotheses": "The retained length is positive whenever the operator is used in Theorem 1.2. The ordinary gap factor has constant term one, allowing invOfUnit with base unit one.",
+      "nonvacuity": "For length one and alphabet bound one the input polynomial is the weight of the singleton word. The ordinary factor remains a unit under every commutative ring evaluation.",
+      "quantifiers": "The explicit definition takes arbitrary peak and tie marker values in a commutative ring, a retained length, an alphabet bound and an insertion degree.",
+      "scope_and_credit": "The substitution formula is equation (11) of Alexandersson’s paper on page seven and is used with the retained parking enumerator by the fixed Trureturing result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "82c9726a41b11a24678577aa2208e9fb0a7bb7ec5ff30fcbea92030a6ed1bce5",
+  "repository": "lean4human/L4H-20261210-051416-F583-alexandersson-parking-function-descent-refinement",
+  "reviewer_operation": "site-review-g_kOlI8WVgHKzxFFlQIlA09lEMRHdIPVDA6Egeq5fFE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Per Alexandersson's Problem 10.3 on page seventeen asks for a descent refinement of Theorem 1.2 with finite local state. Pages one through three specify the parking family, the original recurrence and the strict statistics. Pages seven and eight specify the four bivariate factors, formal-series substitution, multiplicity range and initial value. The fixed Trureturing dossier provides the six-factor refinement. The ten anchored clauses account for the word family, statistics, local insertion operator and all six target conjuncts. The decoded English and Chinese statements and assumptions agree on the indexing, weights, truncated subtraction and formal-series inverses. The replacement adds noncomputable to the eight definitions named by the original contribution check, with identical mathematical definitions and proposition.",
+  "source_digest": "9627ee4ee28fc09f2cb7fd8f7eb3c5e892956f30260bb1c96fb0dd5b639da24c",
+  "target_id": "proposition"
+}
