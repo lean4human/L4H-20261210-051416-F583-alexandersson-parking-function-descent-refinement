@@ -31,11 +31,11 @@
         "locator": "§10, Problem 10.3, p. 17. Theorem 1.2 and equations (2)–(3) are on p. 2. The statistics are defined in §2, p. 3, and the insertion operator and its factors are in §5, equations (10)–(11), p. 7.",
         "path": "README.md",
         "prior_credit": "Per Alexandersson posed Problem 10.3 and proved the bivariate recurrence in Theorem 1.2.",
-        "revision": "902de524dadf44f1384e1faa22b4aa48ea827598",
-        "sha256": "b56bd5a6dfbed0ad73c2be1b59ffe4d7430709005e7f0f45df90e653436f5b67"
+        "revision": "2983fabc981eed6178d286f0d55e1f10a8b8101e",
+        "sha256": "9627ee4ee28fc09f2cb7fd8f7eb3c5e892956f30260bb1c96fb0dd5b639da24c"
       },
       "state": "preparing",
-      "target_digest": "be87845d55b667f668406ba5458bfce97de36f557c0a79c4335e2c52a9f6cd52"
+      "target_digest": "e06e51f369901b7d78ede37f1816fc2b15cb7b48d608bad68f10703a110b8453"
     }
   }
 }
