@@ -24,6 +24,30 @@
           "value": "插入最大字母时，只需六种局部类型的计数即可得到三变量计数递推。令下降标记取一，便恢复原文递推。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive length at bound one yields the all-one word. At bound equal to length the positive insertion interval has one term. The retained length is at least one and the ordinary bivariate factor has unit constant term. Natural subtraction on monomials is truncated.",
+        "correspondence": {
+          "conclusion": "The six final conjuncts assert the trivariate initial value and recurrence, specialization to the bivariate enumerator, the four equation ten factors, and the bivariate initial value and equation two recurrence using equation eleven.",
+          "correspondence": "The frozen manuscript and Target encode the same parking family, statistics, local factors and summation bounds. The six-factor solution follows the finite gap premise of the original question and recovers the full theorem that it asks to refine.",
+          "definitions": "The literal finite word family uses the original sorted-rank parking test. The three statistic definitions implement the strict interior peak and the adjacent comparison definitions on page three. The insertion and bivariate substitution operators are explicit.",
+          "hypotheses": "Lengths and alphabet bounds are positive integers with bound at most length. The recurrence requires bound at least two and sums over positive maximum multiplicities up to length minus bound plus one. The specialized equalities quantify commutative rings.",
+          "reviewer": "site-review-g_kOlI8WVgHKzxFFlQIlA09lEMRHdIPVDA6Egeq5fFE",
+          "scope": "Problem 10.3 is Per Alexandersson's independent question on refining the peak and tie recurrence by strict descents. Problems 10.1 and 10.2 have independent statements about noncrossing partition lattice Chow polynomials. Alexandersson proved the bivariate recurrence and the Trureturing dossier records the explicit refinement and Lean proof.",
+          "source_statement": "The sole author Per Alexandersson asks in Section ten, Problem 10.3, to refine Theorem 1.2 by descents while retaining a finite local state. The frozen manuscript specifies the concrete six-factor refinement and recovery identities."
+        },
+        "dependencies": "The target defines the parking family, statistics, polynomials and operators using Mathlib. Eight formal-series definitions use noncomputable in response to the original contribution check. The cited Trureturing theorem supplies all six conjuncts, with admission and proof checks assigned to the topic repository CI.",
+        "domains": "Natural lengths, bounds, multiplicities and statistic exponents are used. The trivariate polynomial has natural coefficients. The bivariate formula is expressed over every commutative ring with a formal power series indeterminate.",
+        "evidence": {
+          "audit_sha256": "c4e82e353e50b5e155cf5841744c57afb6314b9160ae5b4b74157f8680461f8f",
+          "owner_pull_request": 2,
+          "proposal_sha256": "82c9726a41b11a24678577aa2208e9fb0a7bb7ec5ff30fcbea92030a6ed1bce5"
+        },
+        "nonvacuity": "For each admissible length and alphabet bound the all-one word satisfies the literal parking test. The recurrence hypotheses have instances at every length at least two and each permitted retained family is nonempty.",
+        "preparer": "site-publication-2983fabc981eed6178d286f0d55e1f10a8b8101e",
+        "reviewer": "site-review-g_kOlI8WVgHKzxFFlQIlA09lEMRHdIPVDA6Egeq5fFE",
+        "source_sha256": "9627ee4ee28fc09f2cb7fd8f7eb3c5e892956f30260bb1c96fb0dd5b639da24c",
+        "target_digest": "e06e51f369901b7d78ede37f1816fc2b15cb7b48d608bad68f10703a110b8453"
+      },
       "source": {
         "authors": [
           "Per Alexandersson"
@@ -34,7 +58,7 @@
         "revision": "2983fabc981eed6178d286f0d55e1f10a8b8101e",
         "sha256": "9627ee4ee28fc09f2cb7fd8f7eb3c5e892956f30260bb1c96fb0dd5b639da24c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e06e51f369901b7d78ede37f1816fc2b15cb7b48d608bad68f10703a110b8453"
     }
   }
