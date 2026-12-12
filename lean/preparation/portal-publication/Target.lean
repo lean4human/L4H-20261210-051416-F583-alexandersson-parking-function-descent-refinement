@@ -37,17 +37,17 @@ private abbrev ParkingDescentPolynomial := MvPolynomial (Fin 3) ℕ
 private noncomputable def parkingPolynomial (n m : Nat) : ParkingDescentPolynomial :=
   enumerator (MvPolynomial.X 0) (MvPolynomial.X 1) (MvPolynomial.X 2) n m
 
-private def boundarySeries {R : Type} [CommSemiring R] (u : R) : R⟦X⟧ :=
+private noncomputable def boundarySeries {R : Type} [CommSemiring R] (u : R) : R⟦X⟧ :=
   mk (fun j => u ^ j) * X
 
-private def occupiedSeries {R : Type} [CommSemiring R] (t u : R) : R⟦X⟧ :=
+private noncomputable def occupiedSeries {R : Type} [CommSemiring R] (t u : R) : R⟦X⟧ :=
   C t * X + C u * X ^ 2 * mk (fun j => u ^ j)
 
-private def singleSeries {R : Type} [CommSemiring R] (t u v weight : R) : R⟦X⟧ :=
+private noncomputable def singleSeries {R : Type} [CommSemiring R] (t u v weight : R) : R⟦X⟧ :=
   C weight + C v * occupiedSeries t u
 
 /-- Ordered boundary factors, three unpaired comparisons, and one factor per peak. -/
-private def gapKernel {R : Type} [CommSemiring R] (t u v : R)
+private noncomputable def gapKernel {R : Type} [CommSemiring R] (t u v : R)
     (ℓ p k d : Nat) : R⟦X⟧ :=
   (1 + C v * boundarySeries u) * (1 + boundarySeries u) *
     singleSeries t u v 1 ^ (ℓ - 1 - d - k - p) *
@@ -62,16 +62,16 @@ private noncomputable def insertionOperator (ℓ r : Nat) :
     coeff r (gapKernel (MvPolynomial.X 0) (MvPolynomial.X 1) (MvPolynomial.X 2)
       ℓ (a.toAdd 0) (a.toAdd 1) (a.toAdd 2))
 
-private def bivarE {S : Type} [CommRing S] (u : S) : S⟦X⟧ :=
+private noncomputable def bivarE {S : Type} [CommRing S] (u : S) : S⟦X⟧ :=
   1 + boundarySeries u
 
-private def bivarA {S : Type} [CommRing S] (t u : S) : S⟦X⟧ :=
+private noncomputable def bivarA {S : Type} [CommRing S] (t u : S) : S⟦X⟧ :=
   1 + occupiedSeries t u
 
-private def bivarC {S : Type} [CommRing S] (t u : S) : S⟦X⟧ :=
+private noncomputable def bivarC {S : Type} [CommRing S] (t u : S) : S⟦X⟧ :=
   C u + occupiedSeries t u
 
-private def bivarB {S : Type} [CommRing S] (t u : S) : S⟦X⟧ :=
+private noncomputable def bivarB {S : Type} [CommRing S] (t u : S) : S⟦X⟧ :=
   bivarA t u ^ 2 + C t - 1
 
 private noncomputable def bivariatePolynomial {S : Type} [CommRing S]
